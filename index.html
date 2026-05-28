@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenLab Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GL</div>
+        <div>
+          <strong>GreenLab</strong>
+          <span>Energy Monitor</span>
+        </div>
+      </div>
+      <nav class="nav-list" aria-label="Navigasi dashboard">
+        <a href="#overview" class="active"><i data-lucide="layout-dashboard"></i>Overview</a>
+        <a href="#perangkat"><i data-lucide="monitor-check"></i>Monitoring Perangkat</a>
+        <a href="#jadwal"><i data-lucide="calendar-days"></i>Jadwal Lab</a>
+        <a href="#checklist"><i data-lucide="list-checks"></i>Checklist Energi Baik</a>
+        <a href="#laporan"><i data-lucide="leaf"></i>Laporan Dampak</a>
+        <a href="#leaderboard"><i data-lucide="trophy"></i>Leaderboard</a>
+        <a href="#rekomendasi"><i data-lucide="sparkles"></i>Rekomendasi Sistem</a>
+      </nav>
+      <div class="sidebar-card">
+        <span>SEM GENAP 2025/2026</span>
+        <strong>4 Lab aktif</strong>
+        <p>Lab A, B, C, dan E dipantau untuk PC, AC, proyektor, dan lampu.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero" id="overview">
+        <div>
+          <p class="eyebrow">Sustainability | Collaboration | Real impact</p>
+          <h1>GreenLab Monitor</h1>
+          <p class="subtitle">Dashboard Pemantauan Energi Laboratorium Berbasis Data</p>
+          <div class="hero-meta">
+            <span id="todayDate">Memuat tanggal...</span>
+            <span id="labStatus" class="status-pill">Memuat status...</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="#input-data" class="btn primary"><i data-lucide="clipboard-plus"></i>Input Data Hari Ini</a>
+          <button class="btn secondary" id="generateReport"><i data-lucide="file-down"></i>Generate Laporan</button>
+        </div>
+      </header>
+
+      <section class="lab-summary" aria-label="Ringkasan fasilitas lab">
+        <article>
+          <span>Total PC</span>
+          <strong>100</strong>
+          <p>4 PC utama dan 96 PC praktikan</p>
+        </article>
+        <article>
+          <span>Total AC</span>
+          <strong>12</strong>
+          <p>3 AC di setiap lab</p>
+        </article>
+        <article>
+          <span>Proyektor</span>
+          <strong>4</strong>
+          <p>1 proyektor per lab</p>
+        </article>
+        <article>
+          <span>Jadwal Aktif</span>
+          <strong>Senin-Kamis</strong>
+          <p>Dengan pemantauan penggunaan tambahan</p>
+        </article>
+      </section>
+
+      <section class="alerts" aria-label="Notifikasi energi">
+        <article class="alert critical">
+          <strong>Critical Alert</strong>
+          <p>AC masih menyala di luar jadwal praktikum lebih dari 30 menit.</p>
+        </article>
+        <article class="alert warning">
+          <strong>Warning Alert</strong>
+          <p>3 PC masih aktif setelah sesi praktikum selesai.</p>
+        </article>
+        <article class="alert reminder">
+          <strong>Reminder Alert</strong>
+          <p>Jadwal pengecekan perangkat pukul 12.00 dan 17.00.</p>
+        </article>
+        <article class="alert positive">
+          <strong>Positive Alert</strong>
+          <p>Konsumsi energi hari ini turun 14% dibanding rata-rata minggu lalu.</p>
+        </article>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card">
+          <div class="metric-icon leaf"><i data-lucide="zap"></i></div>
+          <span>Total Energi Hari Ini</span>
+          <strong>12.4 kWh</strong>
+          <p>Akumulasi semua lab terpantau</p>
+          <small class="down">Turun 14% dari minggu lalu</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon blue"><i data-lucide="monitor-dot"></i></div>
+          <span>Perangkat Aktif</span>
+          <strong>18/25</strong>
+          <p>Perangkat dalam lab sampel hari ini</p>
+          <small class="up">Naik 6 perangkat dari sesi pagi</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon red"><i data-lucide="alert-triangle"></i></div>
+          <span>Potensi Energi Terbuang</span>
+          <strong>2.1 kWh</strong>
+          <p>Mayoritas dari AC luar jadwal</p>
+          <small class="down">Turun 0.4 kWh dari kemarin</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon cyan"><i data-lucide="cloud"></i></div>
+          <span>Estimasi Pengurangan Emisi</span>
+          <strong>1.7 kg CO2e</strong>
+          <p>Dari tindakan hemat energi harian</p>
+          <small class="up">Naik 9% dari minggu lalu</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon gold"><i data-lucide="badge-check"></i></div>
+          <span>Skor Energi Baik</span>
+          <strong id="scoreValue">82/100</strong>
+          <p>Gabungan checklist dan konsumsi</p>
+          <small class="up">Naik 5 poin dari minggu lalu</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon gray"><i data-lucide="clipboard-check"></i></div>
+          <span>Kepatuhan Checklist</span>
+          <strong id="complianceValue">88%</strong>
+          <p>Checklist akhir kegiatan lab</p>
+          <small class="up">Naik 3% dari minggu lalu</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Grafik Konsumsi Energi</h2>
+              <p>Data harian selama 7 hari terakhir</p>
+            </div>
+            <span class="badge safe">Insight</span>
+          </div>
+          <div class="chart-box"><canvas id="energyChart"></canvas></div>
+          <p class="insight">Tren konsumsi energi menurun 18% dalam satu minggu terakhir.</p>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Konsumsi per Perangkat</h2>
+              <p>Distribusi estimasi konsumsi energi</p>
+            </div>
+            <span class="badge warning-soft">Prioritas</span>
+          </div>
+          <div class="chart-box donut"><canvas id="deviceChart"></canvas></div>
+          <p class="insight">Prioritas penghematan dapat difokuskan pada penggunaan AC dan PC karena menyumbang 75% konsumsi energi lab.</p>
+        </article>
+      </section>
+
+      <section class="panel" id="perangkat">
+        <div class="panel-heading">
+          <div>
+            <h2>Monitoring Perangkat</h2>
+            <p>Status perangkat yang sering memengaruhi konsumsi energi lab</p>
+          </div>
+          <span class="badge neutral">Real-time dummy</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Perangkat</th>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Durasi Menyala</th>
+                <th>Estimasi Konsumsi</th>
+                <th>Kondisi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="deviceRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="jadwal">
+        <div class="panel-heading">
+          <div>
+            <h2>Jadwal Lab dan Deteksi Pemborosan</h2>
+            <p>Jadwal SEM GENAP 2025/2026 dengan status perangkat</p>
+          </div>
+          <span class="badge danger-soft">Potensi Pemborosan</span>
+        </div>
+        <div class="schedule-filter">
+          <label for="daySelect">Hari</label>
+          <select id="daySelect">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jumat</option>
+            <option>Sabtu</option>
+            <option>Minggu</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kegiatan</th>
+                <th>Status Lab</th>
+                <th>Status Perangkat</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="two-column">
+        <article class="panel" id="checklist">
+          <div class="panel-heading">
+            <div>
+              <h2>Checklist Energi Baik</h2>
+              <p>Checklist harian sebelum meninggalkan laboratorium</p>
+            </div>
+          </div>
+          <form class="checklist" id="energyChecklist"></form>
+          <div class="score-box">
+            <span>Skor Energi Baik</span>
+            <strong id="checklistScore">82/100</strong>
+            <p id="checklistStatus">Status: Baik</p>
+            <small id="checklistNote">Rekomendasi: Tingkatkan pengecekan AC setelah sesi praktikum selesai.</small>
+          </div>
+        </article>
+
+        <article class="panel formula-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Formula Perhitungan</h2>
+              <p>Informasi sederhana untuk estimasi kWh</p>
+            </div>
+          </div>
+          <div class="formula-card">
+            <strong>Energi listrik = Daya perangkat x Durasi pemakaian / 1000</strong>
+            <span>Satuan: kWh</span>
+          </div>
+          <div class="example-card">
+            <span>Contoh</span>
+            <p>PC 150 watt digunakan selama 3 jam:</p>
+            <strong>150 x 3 / 1000 = 0.45 kWh</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="laporan">
+        <div class="panel-heading">
+          <div>
+            <h2>Laporan Dampak</h2>
+            <p>Ringkasan dampak hemat energi mingguan</p>
+          </div>
+          <span class="badge safe">Real impact</span>
+        </div>
+        <div class="impact-grid">
+          <article><span>Penghematan energi</span><strong>18.6 kWh/minggu</strong></article>
+          <article><span>Pengurangan emisi</span><strong>14.8 kg CO2e/minggu</strong></article>
+          <article><span>Mahasiswa terdampak</span><strong>120 orang</strong></article>
+          <article><span>Sesi termonitor</span><strong>15 sesi</strong></article>
+          <article><span>Perangkat dipantau</span><strong>25 perangkat</strong></article>
+          <article><span>Kepatuhan checklist</span><strong>88%</strong></article>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel" id="leaderboard">
+          <div class="panel-heading">
+            <div>
+              <h2>Leaderboard Energi Baik</h2>
+              <p>Kompetisi positif antar kelas dan kelompok praktikum</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peringkat</th>
+                  <th>Kelas/Kelompok</th>
+                  <th>Skor</th>
+                  <th>Kepatuhan</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Praktikum PTI A</td><td>95</td><td>100%</td><td>Sangat baik</td></tr>
+                <tr><td>2</td><td>Praktikum Kriptografi B</td><td>89</td><td>92%</td><td>Baik</td></tr>
+                <tr><td>3</td><td>Praktikum Statistik C</td><td>84</td><td>88%</td><td>Baik</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" id="rekomendasi">
+          <div class="panel-heading">
+            <div>
+              <h2>Rekomendasi Sistem</h2>
+              <p>Saran otomatis untuk penghematan berikutnya</p>
+            </div>
+          </div>
+          <ul class="recommendations">
+            <li>Matikan AC maksimal 10 menit setelah sesi praktikum selesai.</li>
+            <li>Gunakan mode sleep untuk PC saat jeda panjang.</li>
+            <li>Jadwalkan pengecekan perangkat pada pukul 12.00 dan 17.00.</li>
+            <li>Tempel poster hemat energi di dekat saklar dan pintu keluar.</li>
+            <li>Gunakan checklist digital setiap akhir kegiatan lab.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel" id="input-data">
+        <div class="panel-heading">
+          <div>
+            <h2>Input Data Hari Ini</h2>
+            <p>Form siap dikembangkan untuk penyimpanan ke MySQL Workbench</p>
+          </div>
+          <span class="badge blue-soft">Data entry</span>
+        </div>
+        <form class="input-form">
+          <label>Tanggal <input type="date" name="tanggal" /></label>
+          <label>Nama asisten/laboran <input type="text" name="asisten" placeholder="Contoh: Aulia" /></label>
+          <label>Nama kegiatan/praktikum <input type="text" name="kegiatan" placeholder="Contoh: JARKOM B1" /></label>
+          <label>Jumlah PC digunakan <input type="number" min="0" max="25" name="jumlah_pc" placeholder="18" /></label>
+          <label>Durasi penggunaan PC <input type="number" min="0" step="0.5" name="durasi_pc" placeholder="3 jam" /></label>
+          <label>Status AC
+            <select name="status_ac">
+              <option>Menyala</option>
+              <option>Mati</option>
+            </select>
+          </label>
+          <label>Durasi penggunaan AC <input type="number" min="0" step="0.5" name="durasi_ac" placeholder="4 jam" /></label>
+          <label>Status proyektor
+            <select name="status_proyektor">
+              <option>Menyala</option>
+              <option>Mati</option>
+            </select>
+          </label>
+          <label>Durasi penggunaan proyektor <input type="number" min="0" step="0.5" name="durasi_proyektor" placeholder="2 jam" /></label>
+          <label>Status lampu
+            <select name="status_lampu">
+              <option>Menyala</option>
+              <option>Mati</option>
+            </select>
+          </label>
+          <label class="full">Catatan kegiatan <textarea name="catatan" rows="4" placeholder="Catatan kondisi lab, penggunaan tambahan, atau kendala perangkat"></textarea></label>
+          <label class="full">Upload dokumentasi foto <input type="file" name="foto" accept="image/*" /></label>
+          <button type="button" class="btn primary">Simpan Data Dummy</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
